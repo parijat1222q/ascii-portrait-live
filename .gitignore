@@ -1,0 +1,7 @@
+my-portrait.js
+*.jpg
+*.jpeg
+*.png
+*.webm
+node_modules/
+!assets/*.jpg

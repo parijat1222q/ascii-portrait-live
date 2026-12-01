@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Animated ASCII Portrait</title>
+  <meta name="description" content="Upload a photo and get a living portrait made of ASCII characters. Runs in your browser, nothing is uploaded." />
+  <meta name="theme-color" content="#050506" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
+
+  <!-- Shown only when no photo is embedded yet -->
+  <div id="welcome" hidden>
+    <h1>Animated ASCII Portrait</h1>
+    <p>Turn any photo into a living, breathing portrait made of characters.<br />
+       Your photo stays in your browser: nothing is uploaded.</p>
+    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden /></label>
+    <p class="small">or drop one anywhere on this page</p>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <div id="bar">
+    <button id="bar-hide" class="icon" aria-label="Show or hide controls">&#9776;</button>
+    <div class="items">
+      <label class="btn">Photo<input id="bar-photo" type="file" accept="image/*" hidden /></label>
+      <select id="bar-theme" aria-label="Theme"><option value="dark">Dark</option><option value="paper">Paper</option></select>
+      <select id="bar-color" aria-label="Colour"><option value="true">True colour</option><option value="matrix">Matrix green</option><option value="amber">Amber</option><option value="mono">Mono</option></select>
+      <select id="bar-chars" aria-label="Characters"><option value="classic">Classic</option><option value="blocks">Blocks</option><option value="braille">Braille</option><option value="binary">Binary</option><option value="custom">Custom text...</option></select>
+      <button id="bar-eyes" class="btn">Set eyes</button>
+      <button id="bar-replay" class="btn">Replay</button>
+      <button id="bar-png" class="btn">Save PNG</button>
+      <button id="bar-rec" class="btn">Record</button>
+      <button id="bar-tilt" class="btn">Tilt</button>
+    </div>
+  </div>
+
+  <script src="portrait.js"></script>
+  <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="animated-ascii.js"></script>
+</body>
+</html>
