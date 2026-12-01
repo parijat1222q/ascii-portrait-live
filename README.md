@@ -3,6 +3,14 @@
 Open the link, upload a photo, get a living portrait made of ASCII characters. Static site, no server,
 no build step, no account. **The photo never leaves the browser.**
 
+## Demo
+
+![The built-in Mona Lisa sample as a living ASCII portrait](assets/demo.gif)
+
+| True colour, classic | Matrix green | True colour, braille |
+| --- | --- | --- |
+| ![Dark theme, classic character set](assets/screenshot-dark.png) | ![Matrix green colour mode](assets/screenshot-matrix.png) | ![Braille character set](assets/screenshot-braille.png) |
+
 Based on [aiwithaarzoo/animated-ASCII-portrait](https://github.com/aiwithaarzoo/animated-ASCII-portrait) (MIT).
 Original copyright notice and licence are kept in `LICENSE`.
 

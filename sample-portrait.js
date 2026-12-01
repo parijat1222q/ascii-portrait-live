@@ -2,27 +2,28 @@
 // Mona Lisa by Leonardo da Vinci (public domain), cropped from the Wikimedia Commons file
 // "Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg".
 // The photo is embedded as a data URL so it also works when index.html is opened as a local file.
+// Eye and face positions below were measured with the same MediaPipe face detection the app uses.
 // Your own photo always wins: my-portrait.js (from tools/embed-photo.js) loads after this and replaces it.
 window.PORTRAIT_SETTINGS = {
   "eyes": [
     {
-      "x": 0.275,
-      "y": 0.3,
-      "w": 0.086,
-      "h": 0.02
+      "x": 0.262,
+      "y": 0.325,
+      "w": 0.099,
+      "h": 0.025
     },
     {
-      "x": 0.465,
-      "y": 0.3,
-      "w": 0.086,
-      "h": 0.02
+      "x": 0.466,
+      "y": 0.323,
+      "w": 0.099,
+      "h": 0.025
     }
   ],
   "face": {
-    "x": 0.37,
-    "y": 0.344,
-    "w": 0.19,
-    "h": 0.145
+    "x": 0.364,
+    "y": 0.378,
+    "w": 0.225,
+    "h": 0.178
   },
   "wind": {
     "x": 1,
