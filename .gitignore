@@ -4,4 +4,5 @@ my-portrait.js
 *.png
 *.webm
 node_modules/
-!assets/*.jpg
+# repo assets (sample portrait, model, screenshots) are meant to be committed
+!assets/**

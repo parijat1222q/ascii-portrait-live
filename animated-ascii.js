@@ -776,16 +776,28 @@
   window.asciiPortrait = api;
 
   // Auto face detection (MediaPipe Face Landmarker, runs in the browser, photo never leaves it).
+  // The library, wasm and model are vendored in this repo (vendor/ and assets/models/), so a
+  // deployed copy needs no third-party CDN. The CDN URLs remain as a fallback for older deploys.
   const MP_VER = "0.10.14";
+  const MP_CDN = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}`;
+  const MP_MODEL_CDN = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
   let landmarkerPromise = null;
   function getLandmarker() {
     if (!landmarkerPromise) landmarkerPromise = (async () => {
-      const mod = await import(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/vision_bundle.mjs`);
-      const fileset = await mod.FilesetResolver.forVisionTasks(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/wasm`);
-      return mod.FaceLandmarker.createFromOptions(fileset, {
-        baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task" },
-        runningMode: "IMAGE", numFaces: 1,
-      });
+      let mod, fileset;
+      try {
+        mod = await import("./vendor/tasks-vision/vision_bundle.mjs");
+        fileset = await mod.FilesetResolver.forVisionTasks("vendor/tasks-vision/wasm");
+      } catch (e) {
+        mod = await import(`${MP_CDN}/vision_bundle.mjs`);
+        fileset = await mod.FilesetResolver.forVisionTasks(`${MP_CDN}/wasm`);
+      }
+      const opts = (modelAssetPath) => ({ baseOptions: { modelAssetPath }, runningMode: "IMAGE", numFaces: 1 });
+      try {
+        return await mod.FaceLandmarker.createFromOptions(fileset, opts("assets/models/face_landmarker.task"));
+      } catch (e) {
+        return mod.FaceLandmarker.createFromOptions(fileset, opts(MP_MODEL_CDN));
+      }
     })();
     return landmarkerPromise;
   }
@@ -878,7 +890,15 @@
   }
 
   build();   // size the canvas right away, even before a photo is chosen
-  if (window.PORTRAIT_SRC) load(window.PORTRAIT_SRC);
+  if (window.PORTRAIT_SRC) {
+    load(window.PORTRAIT_SRC);
+    if (window.SAMPLE_SRC && window.PORTRAIT_SRC === window.SAMPLE_SRC) {
+      setTimeout(() => {
+        showToast("This is the built-in sample (Mona Lisa, public domain). Tap <b>Photo</b> or drop a picture to use your own.");
+        setTimeout(() => showToast(""), 7000);
+      }, 1500);
+    }
+  }
   else if (welcome) welcome.hidden = false;   // no photo yet: show the "choose a photo" screen
   requestAnimationFrame(frame);
 })();

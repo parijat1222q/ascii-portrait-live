@@ -7,7 +7,8 @@ Based on [aiwithaarzoo/animated-ASCII-portrait](https://github.com/aiwithaarzoo/
 Original copyright notice and licence are kept in `LICENSE`.
 
 ## What this fork adds
-- **Auto face detection** (MediaPipe Face Landmarker, in the browser): eyes and chin are found on upload, so blinking and eye-tracking work with no clicking. If no face is found, use **Set eyes** (the old click setup).
+- **Auto face detection** (MediaPipe Face Landmarker, in the browser): eyes and chin are found on upload, so blinking and eye-tracking work with no clicking. If no face is found, use **Set eyes** (the old click setup). The library and model are vendored in this repo (`vendor/`, `assets/models/`), so no third-party CDN is needed; CDN URLs are kept only as a fallback.
+- **Built-in sample portrait**: the page opens straight to a living Mona Lisa (public domain) on the first visit, before any upload.
 - **Colour modes**: true colour, matrix green, amber, mono. **Character sets**: classic, blocks, braille, binary, or your own text.
 - **Export**: Save PNG, and Record (up to 15 s WebM, MP4 where the browser supports it).
 - **Phone friendly**: compact toolbar, finer characters on small screens, **Tilt** button (tilt the phone and the eyes follow).
@@ -18,7 +19,7 @@ Settings -> Pages -> Source: **Deploy from a branch**, branch `main`, folder `/ 
 Visitors upload their own photo; nothing is stored. Any static host also works (Netlify, Cloudflare Pages, Vercel).
 
 ## Limits
-- Face detection loads the MediaPipe library (jsdelivr CDN) and a ~4 MB model (Google storage) on first upload, so it needs internet. The model runs locally; the photo is not sent.
+- Face detection downloads its engine (~13 MB of wasm + model, served by this repo, cached by the browser) the first time a photo is uploaded. The model runs locally; the photo is not sent anywhere.
 - Video export depends on the browser (MediaRecorder). iOS Safari is the least predictable; test it.
 - Works best on one front-facing face with a plain or light background.
 
